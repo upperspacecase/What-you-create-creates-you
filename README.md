@@ -1,33 +1,31 @@
 # Reading Database
 
-A searchable database of everything you've ever read. Pulls from Readwise Reader, stores in SQLite with full-text search, serves a minimal search UI.
+A searchable database of everything you've ever read. Pulls from Readwise Reader into SQLite with full-text search, served as a Next.js app.
 
 ## Setup
 
 ```bash
-pip install -r requirements.txt
-export READWISE_TOKEN=your_token_here  # get it at https://readwise.io/access_token
+npm install
+cp .env.example .env.local
+# Edit .env.local and add your Readwise token (https://readwise.io/access_token)
 ```
 
 ## Usage
 
 ```bash
 # Pull all your articles into the database
-python sync.py
+npm run sync
 
-# Search them
-python serve.py
-# Open http://localhost:8888
+# Start the app
+npm run dev
+# Open http://localhost:3000
 ```
 
-Run `sync.py` again anytime to pull new articles. It does incremental updates.
+Run `npm run sync` again anytime to pull new articles. It does incremental updates. You can also hit the "Sync" button in the UI.
 
-## What it does
+## How it works
 
-- **sync.py** — Fetches every document from Readwise Reader (articles, PDFs, emails, tweets, videos, etc.) and stores them in a local SQLite database with FTS5 full-text search indexing.
-- **serve.py** — Serves a web UI on port 8888. One search bar. Instant results. Filter by category.
-- **index.html** — The UI. Dark mode. No dependencies. No build step.
-
-## Search
-
-The search is powered by SQLite FTS5. It searches across titles, authors, URLs, site names, summaries, full content, notes, and tags. Prefix matching is supported — typing "mach" will match "machine learning".
+- **SQLite + FTS5** — All documents stored locally with full-text search indexing
+- **Readwise Reader API v3** — Fetches articles, PDFs, emails, tweets, videos, podcasts
+- **Search** — Searches across titles, authors, URLs, summaries, content, notes, and tags. Prefix matching supported.
+- **Filters** — Filter by category (article, pdf, email, tweet, etc.)
